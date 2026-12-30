@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VZX FULL CAPA</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #080808;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.panel {
+    width: 100%;
+    max-width: 390px;
+    background: #151515;
+    border: 1px solid #ff2020;
+    border-radius: 15px;
+    padding: 22px;
+    box-shadow: 0 0 25px #ff202044;
+}
+
+h1 {
+    text-align: center;
+    color: #ff2525;
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #888;
+    margin-bottom: 22px;
+    font-size: 12px;
+}
+
+.keybox {
+    background: #222;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    background: #090909;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 7px;
+    margin: 10px 0;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    background: #e71919;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+button:hover {
+    background: #ff4141;
+}
+
+.option {
+    background: #222;
+    border-radius: 9px;
+    padding: 14px;
+    margin: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.switch {
+    width: 43px;
+    height: 23px;
+    accent-color: red;
+}
+
+.status {
+    text-align: center;
+    color: #ff3030;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+#dashboard {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    color: #555;
+    font-size: 11px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="panel">
+
+<h1>VZX FULL CAPA</h1>
+<p class="subtitle">GAMING CONTROL PANEL</p>
+
+<div id="login">
+    <div class="keybox">
+        <h3>🔑 ACESSO AO PAINEL</h3>
+        <input id="key" placeholder="Digite sua KEY">
+        <button onclick="login()">ENTRAR</button>
+        <p id="message" class="status"></p>
+    </div>
+    <p class="subtitle">DEMO: use a chave VZX2026</p>
+</div>
+
+<div id="dashboard">
+
+    <h3 style="color:#ff3030;margin-bottom:12px">
+        ⚡ CONFIGURAÇÕES
+    </h3>
+
+    <div class="option">
+        <span>🎯 FULL CAPA</span>
+        <input class="switch" type="checkbox">
+    </div>
+
+    <div class="option">
+        <span>🎮 AIMBOT VISUAL</span>
+        <input class="switch" type="checkbox">
+    </div>
+
+    <div class="option">
+        <span>👁 ESP VISUAL</span>
+        <input class="switch" type="checkbox">
+    </div>
+
+    <div class="option">
+        <span>⚙️ PRECISÃO VISUAL</span>
+        <input class="switch" type="checkbox">
+    </div>
+
+    <h3 style="margin:20px 0 10px;color:#ff3030">
+        SENSIBILIDADE
+    </h3>
+
+    <div class="option">
+        <span>Geral</span>
+        <input type="range" min="0" max="200" value="100">
+    </div>
+
+    <div class="option">
+        <span>Mira</span>
+        <input type="range" min="0" max="200" value="100">
+    </div>
+
+    <div class="option">
+        <span>Precisão</span>
+        <input type="range" min="0" max="200" value="100">
+    </div>
+
+    <button onclick="alert('Configurações visuais salvas!')">
+        SALVAR CONFIGURAÇÕES
+    </button>
+
+    <button onclick="location.reload()">
+        SAIR DO PAINEL
+    </button>
+
+    <p class="status">● PAINEL ONLINE</p>
+
+</div>
+
+<footer>
+    VZX FULL CAPA © 2026
+    <br>Interface demonstrativa independente.
+</footer>
+
+</div>
+
+<script>
+function login() {
+    const key = document.getElementById("key").value;
+
+    if (key === "VZX2026") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+    } else {
+        document.getElementById("message").innerText =
+        "KEY INVÁLIDA!";
+    }
+}
+</script>
+
+</body>
+</html>
